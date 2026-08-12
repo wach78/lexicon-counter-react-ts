@@ -1,75 +1,107 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Counter Dashboard – React & TypeScript Exercise
 
-Currently, two official plugins are available:
+A small **learning exercise** built with React and TypeScript.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The purpose of this project is to practice React fundamentals such as components, props, state management, callbacks, state lifting, and working with arrays.
 
-## React Compiler
+## Learning Goals
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This exercise focuses on:
 
-## Expanding the ESLint configuration
+* Creating reusable React components
+* Using TypeScript with React
+* Passing data through props
+* Passing callback functions through props
+* Lifting state to a parent component
+* Managing multiple counters in an array
+* Adding and removing counters dynamically
+* Resetting application state
+* Working with reusable button components
+* Styling components with Tailwind CSS
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Functionality
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The application contains multiple counters that work together toward a shared target.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Each counter:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* Starts at `0`
+* Can be increased up to a maximum value of `3`
+* Becomes disabled when the maximum value is reached
+* Can be removed from the dashboard
 
+The application also includes:
+
+* A shared progress counter
+* A collector that stores completed points
+* Automatic reset when the counters reach the target value of `10`
+* Ability to add new counters
+* Ability to remove counters
+* A button to reset all counters and collected points
+
+## Components
+
+The application is divided into reusable components:
+
+* `App` – manages the application state and shared logic
+* `Counter` – displays and controls an individual counter
+* `Collector` – displays the collected points
+* `Button` – reusable button component with different variants
+
+## Technologies
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* ESLint
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/wach78/lexicon-counter-react-ts.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd lexicon-counter-react-ts
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Lint
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+## Project Purpose
+
+This project was created as an **educational exercise** for practicing React and TypeScript.
+
+The focus is on understanding React concepts and component communication rather than building a production-ready application.
